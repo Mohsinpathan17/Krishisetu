@@ -14,28 +14,28 @@
 const $=id=>document.getElementById(id),cv=$('farm'),c=cv.getContext('2d'),pi=Math.PI;
 let angle=0,drag=null,raining=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,clock=0,last=0;
 function draw(){
- const W=cv.clientWidth,H=cv.clientHeight,t=clock/1000,small=W<720;
+ const W=cv.clientWidth,H=cv.clientHeight,t=clock/1000,small=W<760;
  c.setTransform(cv.width/W,0,0,cv.height/H,0,0);
  let sky=c.createLinearGradient(0,0,0,H*.68);sky.addColorStop(0,raining?'#8daeb3':'#92d4e4');sky.addColorStop(1,'#fff6ca');c.fillStyle=sky;c.fillRect(0,0,W,H);
  function disk(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,pi*2);c.fill()}
  function poly(a,col){c.fillStyle=col;c.beginPath();for(let p of a)c.lineTo(...p);c.closePath();c.fill()}
- const Y=H*(small?.58:.41),X=W*(small?.55:.71),s=Math.min(H/9,W/(small?12:24));
- if(!raining)for(let r of [62,48,37])disk(W*.82,Y-65,r,r==37?'#ffefad':'#fff6d138');
- for(let i=0;i<7;i++){let x=((i*.271*W+3*t)%(W+180))-90,y=Y-112+35*Math.sin(i*4);for(let j=-2;j<=2;j++)disk(x+16*j,y+2*j*j,17-2*Math.abs(j),'#ffffff80')}
+ const Y=H*(small?.54:.36),X=W*(small?.55:.71),s=Math.min(H/9,W/(small?13:26));
+ if(!raining)for(let r of [62,48,37])disk(W*.82,Y-78,r,r==37?'#ffefad':'#fff6d138');
+ for(let i=0;i<7;i++){let x=((i*.271*W+3*t)%(W+180))-90,y=Y-94+35*Math.sin(i*4);for(let j=-2;j<=2;j++)disk(x+16*j,y+2*j*j,17-2*Math.abs(j),'#ffffff80')}
  for(let k=0;k<3;k++){let a=[[0,H]];for(let i=0;i<=W+10;i+=8)a.push([i,Y+k*23-15+22*Math.sin(.013*i+k*2)+8*Math.sin(i*.044+k)+3*Math.cos(i*.08)]);poly([...a,[W,H]],['#9cbeb2','#78a585','#598959'][k])}
  const A=angle+.35+.07*Math.sin(t*.39),co=Math.cos(A),si=Math.sin(A);
- function pos(x,z,h=0){let u=x*co-z*si,v=x*si+z*co,q=22/Math.max(7,22-v);return [X+s*u*q,Y+40+s*(v*.45-h)*q,v]}
+ function pos(x,z,h=0){let u=x*co-z*si,v=x*si+z*co,q=22/Math.max(7,22-v);return [X+s*u*q,Y+72+s*(v*.45-h)*q,v]}
  function face(a,col){poly(a.map(p=>pos(...p).slice(0,2)),col)}
  c.fillStyle='#638842';c.fillRect(0,Y+20,W,H);
- for(let x=-48;x<48;x+=4)for(let z=-48;z<48;z+=4){
- if(x*si+z*co>13)continue;let n=Math.abs(x/4*7+z/4*11+91)%5;
+ c.save();c.beginPath();c.rect(0,Y+10,W,H);c.clip();for(let x=-36;x<36;x+=4)for(let z=-36;z<36;z+=4){
+ if(x*si+z*co>13||x*si+z*co < -22)continue;let n=Math.abs(x/4*7+z/4*11+91)%5;
  function field(l,r,color){face([[x+l,z],[x+r,z],[x+r,z+4],[x+l,z+4]],color)}
  field(0,4,['#b3c95a','#92b545','#64984a','#e4bc54','#8bbd57'][n]);
  for(let j=0;j<4;j+=.31)field(j,j+.115,'#ffffff37');field(0,.08,'#d5c582')}
- let objects=[];
+ c.restore();let objects=[];
  function item(x,z,f){objects.push([pos(x,z)[2],f])}
  function tree(x,z,h){item(x,z,()=>{let [a,b,v]=pos(x,z),r=h*s*22/(22-v);disk(a+r*.16,b,r*.31,'#26492138');poly([[a-r*.05,b],[a+r*.05,b],[a,b-r]],'#58432b');for(let k=0;k<3;k++){let y=b-r*(.18+k*.2),w=r*(.35-.059*k);poly([[a-w,y],[a,y-r*.55],[a+w,y]],'#205d38');poly([[a-w,y],[a,y-r*.55],[a,y+.04*r]],'#519237')}})}
- for(let i=0;i<56;i++)tree((i*71%37-18)*.66,-4.5-(i%5)*1.2,.7+i%4*.34);
+ for(let i=0;i<42;i++)tree((i*71%37-18)*.66,-4.5-(i%5)*1.2,.7+i%4*.34);
  for(let i=0;i<15;i++)tree(i%2?3.9:-4.2,(i%9)-3,.8+i%4*.31);
  function house(x,z){item(x,z,()=>{let parts=[];function add(a,col){let pts=a.map(([u,v,h])=>pos(x+u,z+v,h));parts.push([pts.reduce((sum,p)=>sum+p[2],0)/pts.length,()=>poly(pts.map(p=>p.slice(0,2)),col)])}
  for(let d of [-1,1]){
