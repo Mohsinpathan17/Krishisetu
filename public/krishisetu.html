@@ -34,7 +34,7 @@ function draw(){
  for(let j=0;j<4;j+=.31)field(j,j+.115,'#ffffff37');field(0,.08,'#d5c582')}
  c.restore();let objects=[];
  function item(x,z,f){objects.push([pos(x,z)[2],f])}
- function tree(x,z,h){item(x,z,()=>{let [a,b,v]=pos(x,z),r=h*s*22/(22-v);disk(a+r*.16,b,r*.31,'#26492138');poly([[a-r*.05,b],[a+r*.05,b],[a,b-r]],'#58432b');for(let k=0;k<3;k++){let y=b-r*(.18+k*.2),w=r*(.35-.059*k);poly([[a-w,y],[a,y-r*.55],[a+w,y]],'#205d38');poly([[a-w,y],[a,y-r*.55],[a,y+.04*r]],'#519237')}})}
+ function tree(x,z,h){item(x,z,()=>{let [a,b,v]=pos(x,z),r=h*s*22/(22-v);if(b<Y+11)return;disk(a+r*.16,b,r*.31,'#26492138');poly([[a-r*.05,b],[a+r*.05,b],[a,b-r]],'#58432b');for(let k=0;k<3;k++){let y=b-r*(.18+k*.2),w=r*(.35-.059*k);poly([[a-w,y],[a,y-r*.55],[a+w,y]],'#205d38');poly([[a-w,y],[a,y-r*.55],[a,y+.04*r]],'#519237')}})}
  for(let i=0;i<42;i++)tree((i*71%37-18)*.66,-4.5-(i%5)*1.2,.7+i%4*.34);
  for(let i=0;i<15;i++)tree(i%2?3.9:-4.2,(i%9)-3,.8+i%4*.31);
  function house(x,z){item(x,z,()=>{let parts=[];function add(a,col){let pts=a.map(([u,v,h])=>pos(x+u,z+v,h));parts.push([pts.reduce((sum,p)=>sum+p[2],0)/pts.length,()=>poly(pts.map(p=>p.slice(0,2)),col)])}
@@ -45,7 +45,7 @@ function draw(){
  add([[-1.16,d*.94,.93],[1.16,d*.94,.93],[1.16,0,1.76],[-1.16,0,1.76]],d>0?'#dc622d':'#a83e23')}
  parts.sort((a,b)=>a[0]-b[0]).forEach(p=>p[1]())})}
  house(.3,1);house(-2.1,-1.5);
- item(2,-2,()=>{let [x,y]=pos(2,-2,3.5),[a,b]=pos(2,-2);poly([[a-s*.22,b],[a+s*.22,b],[x,y]],'#fff7df');for(let k=0;k<3;k++){let u=t*.7+k*2*pi/3;poly([[x,y],[x+s*1.48*Math.cos(u),y+s*1.48*Math.sin(u)],[x+s*.52*Math.cos(u+.32),y+s*.52*Math.sin(u+.32)]],'#fffdf2')}disk(x,y,4,'#bd5021')});
+ item(2,-2,()=>{let [x,y]=pos(2,-2,3.5),[a,b]=pos(2,-2);poly([[a-s*.22,b],[a+s*.22,b],[x,y]],'#fff7df');for(let k=0;k<3;k++){let u=t*.7+k*2*pi/3;poly([[x,y],[x+s*1.32*Math.cos(u),y+s*1.32*Math.sin(u)],[x+s*.52*Math.cos(u+.32),y+s*.52*Math.sin(u+.32)]],'#fffdf2')}disk(x,y,4,'#bd5021')});
  objects.sort((a,b)=>a[0]-b[0]).forEach(o=>o[1]());
  if(raining)for(let i=0;i<160;i++){let x=i*131%W,y=(i*73+t*240)%H;poly([[x,y],[x-3,y+12],[x-2,y+12]],'#ffffffad')}
 }
